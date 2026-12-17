@@ -23,8 +23,8 @@ package first;
             double volume,
             boolean fragile)
         {
-           // if (article == null || article.isBlank())
-               // throw new IllegalArgumentException("Артикул не может быть пустым");
+            if (article == null || article.isBlank())
+                throw new IllegalArgumentException("Артикул не может быть пустым");
 
             if (name == null || name.isBlank())
                 throw new IllegalArgumentException("Название не может быть пустым");
