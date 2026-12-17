@@ -80,7 +80,7 @@ final class Warehouse
         {
             double total = 0;
 
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < count - 1; i++)
             {
                 total += products[i].getPrice() * products[i].getQuantity();
             }
