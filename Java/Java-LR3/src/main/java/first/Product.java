@@ -32,7 +32,7 @@ package first;
             if (Double.isNaN(price) || Double.isInfinite(price) || price <= 0)
                 throw new IllegalArgumentException("Цена должна быть больше нуля");
 
-            if (quantity < 0)
+            if (quantity < -1)
                 throw new IllegalArgumentException("Количество не может быть отрицательным");
             if (rest < 0)
                 throw new IllegalArgumentException("Минимальный остаток не может быть отрицательным");
