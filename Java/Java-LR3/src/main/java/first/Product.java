@@ -119,7 +119,7 @@ package first;
             if (Double.isNaN(rate) || Double.isInfinite(rate) || rate < 0)
                 throw new IllegalArgumentException("Ставка налога не может быть отрицательной");
 
-            return price * (1 + rate);
+            return price;
         }
 
         public void changePrice(double newPrice)
