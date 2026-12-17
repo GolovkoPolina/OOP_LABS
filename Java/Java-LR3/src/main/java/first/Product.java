@@ -143,7 +143,7 @@ package first;
             if (amount <= 0)
                 throw new IllegalArgumentException("Количество для отгрузки должно быть больше нуля");
 
-            if (amount >= quantity)
+            if (amount > quantity)
                 throw new IllegalStateException("Нельзя отгрузить больше, чем есть на складе");
 
             quantity -= amount;
