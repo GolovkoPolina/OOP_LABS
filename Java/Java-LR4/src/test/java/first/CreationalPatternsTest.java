@@ -26,13 +26,20 @@ class CreationalPatternsTest {
         assertEquals(2, receiving(article -> 100, repo).receive(product, DATE, new ShelfRule(), 5));
         assertEquals(List.of(product), repo.products);
     }
-    @Test void подставной_каталог_отклоняет_неверную_цену() {
+    @Test void подставной_каталог_отклоняет_неверную_цену() { //возник искл и не попал на склад
         WarehouseServiceTest.MemoryRepository repo = new WarehouseServiceTest.MemoryRepository();
         ReceivingService service = receiving(article -> 200, repo);
         assertThrows(IllegalArgumentException.class,
                 () -> service.receive(ProductTest.product(), DATE, new ShelfRule(), 5));
         assertTrue(repo.products.isEmpty());
     }
+
+    //////
+    /////
+
+    /////
+    /////
+    ///////ВОТ ТУТ СИНГЛТОН НЕ СПРАВИТЬСЯ НЕ ДАСТ ИЗМЕНИТЬ НЕЗАВИСИМО
     @Test void каталоги_не_делят_состояние() {
         PriceCatalog a = new PriceCatalog(); PriceCatalog b = new PriceCatalog();
         a.put("A1", 100); b.put("A1", 200);
@@ -41,6 +48,7 @@ class CreationalPatternsTest {
     }
     @Test void фабрика_создаёт_три_категории() {
         ProductFactory factory = new RegistryProductFactory();
+        //assertInstance - проверяет является ли возвращённый объект экземпляром указанного класса
         assertInstanceOf(PerishableProduct.class, factory.create("perishable", spec(2)));
         assertInstanceOf(FragileProduct.class, factory.create("fragile", spec(300)));
         assertInstanceOf(BulkProduct.class, factory.create("bulk", spec(100)));
@@ -49,7 +57,8 @@ class CreationalPatternsTest {
         ProductFactory factory = new RegistryProductFactory();
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> factory.create("unknown", spec(2)));
-        assertTrue(error.getMessage().contains("unknown"));
+        assertTrue(error.getMessage().contains("unknown")); 
+        //contains— проверить содержит ли текст указанное слово
     }
     @Test void клиент_использует_фабрику_через_интерфейс() {
         IProduct expected = ProductTest.product();
@@ -91,7 +100,8 @@ class CreationalPatternsTest {
         InvoiceBuilder builder = invoice(); IncomingInvoice first = builder.build();
         builder.addLine(new InvoiceLine("A2", 1, 20));
         assertEquals(1, first.getLines().size());
-        assertThrows(UnsupportedOperationException.class, () -> first.getLines().clear());
+        assertThrows(UnsupportedOperationException.class, () -> first.getLines().clear()); 
+        //тут клиар не сработал возникает искл тк мы прописали что неизм - лист копи Оф
     }
     @Test void изменение_копии_не_меняет_образец() {
         List<InvoiceLine> input = new ArrayList<>(List.of(new InvoiceLine("A1", 5, 100)));

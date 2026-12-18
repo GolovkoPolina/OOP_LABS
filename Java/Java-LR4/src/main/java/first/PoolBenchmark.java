@@ -5,20 +5,29 @@ import java.util.Locale;
 import java.util.function.Supplier;
 import java.util.function.Consumer;
 
+//задача — измерить насколько выгодно
+//использовать пул вместо постоянного создания новых объектов
+
+
 public final class PoolBenchmark {
-    private static final int REPORTS = 1000;
-    private static final int ROUNDS = 9;
-    private static volatile long checksum;
+    private static final int REPORTS = 1000; //колво отчетов за одно измерение
+    private static final int ROUNDS = 9; //колво повторных изм
+    private static volatile long checksum; //контр сум результатов
+    //volatile здесь помогает гарантировать что запись результата
+    //не будет просто устранена оптимизатором джава
 
     private static long measure(Supplier<MovementReport> acquire, Consumer<MovementReport> release) {
-        long start = System.nanoTime();
+        //measure метод изм времени
+        //Supplier — предоставляет объект ничего не принимая
+        // Consumer — принимает объект ничего не возвращая
+        long start = System.nanoTime(); //позволяет измерять прошедшее время с высокой точностью
         long sum = 0;
         for (int i = 0; i < REPORTS; i++) {
             MovementReport report = acquire.get();
             try {
                 for (int j = 0; j < 32; j++) report.addMovement((i + j) % 17 - 8);
                 sum += report.total() + report.movementAt(i % 32) + report.size();
-            } finally { release.accept(report); }
+            } finally { release.accept(report); } //типо будет отчет даже при ошибке
         }
         long elapsed = System.nanoTime() - start;
         checksum = sum;
@@ -50,6 +59,10 @@ public final class PoolBenchmark {
             if (a != b) throw new IllegalStateException("Результаты отличаются");
             System.out.printf(Locale.ROOT, "Round %d: without %.3f ms; with %.3f ms%n", i+1, without[i]/1e6, with[i]/1e6);
         }
+
+        //мы считаем пул оправданным если выигрыш во времени
+        //  одновременно превышает разброс измерений и составляет более 5%
+
         long a = median(without), b = median(with);
         long noise = mad(without,a) + mad(with,b);
         boolean faster = a-b > noise && a-b > a*0.05;

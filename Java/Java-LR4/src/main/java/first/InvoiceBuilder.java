@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 final class InvoiceBuilder {
+    //не все файнал тк это строитель он долежн менять в процессе сборки
     private String supplier;
     private final List<InvoiceLine> lines = new ArrayList<>();
     private LocalDate date;
@@ -17,7 +18,7 @@ final class InvoiceBuilder {
     InvoiceBuilder paymentTerms(String value) { paymentTerms = value; return this; }
     InvoiceBuilder discount(double value) { discount = value; return this; }
 
-    IncomingInvoice build() {
+    IncomingInvoice build() { //метод завершает сборку и возвращает готовую накладную
         if (supplier == null || supplier.isBlank()) throw new IllegalArgumentException("Укажите поставщика");
         if (lines.isEmpty() || lines.contains(null)) throw new IllegalArgumentException("Укажите позиции накладной");
         if (date == null) throw new IllegalArgumentException("Укажите дату");

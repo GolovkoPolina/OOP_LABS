@@ -1,9 +1,9 @@
 package first;
 
-import java.util.HashMap;
+import java.util.HashMap; //ключ - значение , но в моем случае эт артикул-цена
 import java.util.Map;
 
-// Обычный объект: словарь принадлежит экземпляру, глобального доступа нет.
+//обычный объект: словарь принадлежит экземпляру глобального доступа нет
 final class PriceCatalog implements PriceLookup {
     private final Map<String, Double> prices = new HashMap<>();
 
